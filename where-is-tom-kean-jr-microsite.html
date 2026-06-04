@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where Is Congressman Tom Kean Jr.?</title>
+  <style>
+    :root { --bg:#f6f1e8; --ink:#171717; --red:#b91c1c; --card:#fff; --muted:#666; --yellow:#facc15; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; background:radial-gradient(circle at top left, rgba(250,204,21,.25), transparent 35%), linear-gradient(180deg,#fffaf0 0%,var(--bg) 100%); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+    .site { width:min(980px,100%); text-align:center; }
+    .eyebrow { display:inline-block; background:var(--ink); color:white; padding:8px 14px; border-radius:999px; font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; margin-bottom:18px; }
+    h1 { font-size:clamp(42px,8vw,84px); line-height:.95; margin:0 auto 18px; max-width:920px; letter-spacing:-.05em; }
+    .subhead { font-size:clamp(18px,2.4vw,26px); line-height:1.35; color:#333; max-width:790px; margin:0 auto 34px; }
+    .game-card { background:var(--card); border:3px solid var(--ink); border-radius:28px; box-shadow:10px 10px 0 var(--ink); padding:clamp(24px,5vw,52px); position:relative; overflow:hidden; }
+    .stamp { position:absolute; right:-24px; top:26px; transform:rotate(14deg); border:4px solid var(--red); color:var(--red); font-weight:900; text-transform:uppercase; font-size:clamp(22px,4vw,42px); padding:8px 20px; opacity:.18; }
+    .magnifier { font-size:48px; display:inline-block; animation:float 2.2s ease-in-out infinite; }
+    .question { font-size:18px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em; margin:18px 0; }
+    .excuse { min-height:170px; display:grid; place-items:center; font-size:clamp(32px,6vw,60px); font-weight:900; letter-spacing:-.045em; line-height:1.02; margin:12px auto 30px; max-width:880px; }
+    button { appearance:none; border:3px solid var(--ink); background:var(--yellow); color:var(--ink); font-size:22px; font-weight:900; padding:18px 26px; border-radius:16px; cursor:pointer; box-shadow:5px 5px 0 var(--ink); transition:transform .08s ease, box-shadow .08s ease; }
+    button:hover { transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink); }
+    button:active { transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink); }
+    .share-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:22px; }
+    .secondary { background:white; font-size:16px; padding:12px 16px; box-shadow:4px 4px 0 var(--ink); }
+    .counter { margin-top:20px; font-size:14px; color:var(--muted); }
+    .footer { max-width:780px; margin:28px auto 0; font-size:14px; color:#555; line-height:1.5; }
+    @keyframes float { 0%,100% { transform:translateY(0) rotate(-8deg); } 50% { transform:translateY(-8px) rotate(8deg); } }
+  </style>
+</head>
+<body>
+  <main class="site">
+    <div class="eyebrow">Interactive Missing Congressman Generator</div>
+    <h1>Where in the world is Congressman Tom Kean Jr.?</h1>
+    <p class="subhead">He has not been showing up for work, so we built a tool to help the public guess where he might be instead.</p>
+    <section class="game-card" aria-live="polite">
+      <div class="stamp">Missing</div>
+      <div class="magnifier" aria-hidden="true">🔎</div>
+      <div class="question">Tom says he's...</div>
+      <div id="excuse" class="excuse">Click below to start the search.</div>
+      <button id="generateBtn">Find Tom</button>
+      <div class="share-row">
+        <button class="secondary" id="copyBtn">Copy this excuse</button>
+        <button class="secondary" id="resetBtn">Reset</button>
+      </div>
+      <div id="counter" class="counter">Searches conducted: 0</div>
+    </section>
+    <p class="footer">Paid for by [YOUR ORGANIZATION]. This page is intended as political commentary and satire. Replace this disclaimer with the appropriate legal language before publishing.</p>
+  </main>
+  <script>
+    const excuses = [
+      "looking for lower premiums.",
+      "trying to find affordable health care before enrollment gets harder.",
+      "comparison-shopping for the higher premiums his votes helped create.",
+      "getting a firsthand look at rising health care costs.",
+      "checking whether premiums got the message.",
+      "trying to explain the deductible.",
+      "looking for the affordable option. It left town.",
+      "at the doctor's office asking why everything costs more.",
+      "shopping for coverage. Experiencing the consequences.",
+      "learning what happens when health care gets more expensive.",
+      "looking for groceries that still fit the budget.",
+      "trying to stretch a SNAP benefit.",
+      "testing the new 'pay more, get less' grocery strategy.",
+      "seeing how far a grocery cart goes these days.",
+      "looking for cheaper eggs. Again.",
+      "looking for cheaper milk. Again.",
+      "looking for a grocery bill that makes sense.",
+      "discovering that food still costs money.",
+      "trying to make the math work at checkout.",
+      "investigating why families are frustrated.",
+      "paying extra for something with a tariff on it.",
+      "discovering tariffs aren't actually free.",
+      "waiting for tariffs to lower prices somehow.",
+      "studying the art of paying more for imports.",
+      "trying to find the upside.",
+      "looking for the savings everyone was promised.",
+      "learning supply chains the hard way.",
+      "watching prices climb one tariff at a time.",
+      "finding out who really pays.",
+      "conducting tariff research at the cash register.",
+      "reviewing his attendance record.",
+      "avoiding questions at an elite level.",
+      "hiding somewhere between New Jersey and Washington.",
+      "practicing strategic invisibility.",
+      "looking for a town hall to skip.",
+      "taking constituent avoidance to the next level.",
+      "out of office. Permanently.",
+      "on a fact-finding mission about why people are upset.",
+      "missing, but apparently still receiving emails.",
+      "monitoring the market.",
+      "refreshing his portfolio.",
+      "following the stock ticker.",
+      "watching the market very, very closely.",
+      "busy trading, not explaining.",
+      "reviewing quarterly results.",
+      "conducting oversight of his investments.",
+      "finding time for trades, somehow.",
+      "working remotely from the trading floor.",
+      "reviewing the consequences of his votes.",
+      "waiting for prices to come down.",
+      "trying to locate the savings from the Republican tax law.",
+      "checking whether the tax law made life cheaper yet.",
+      "looking for the middle-class tax break.",
+      "searching for a family budget that still works.",
+      "trying to explain why billionaires got the easy part.",
+      "looking for someone helped by higher health care costs.",
+      "trying to make 'higher costs' sound like a plan.",
+      "waiting for Washington's agenda to help New Jersey families.",
+      "looking for the part where families save money.",
+      "searching for the fine print that helps working people.",
+      "trying to find SNAP cuts on sale.",
+      "checking whether food banks can absorb the damage.",
+      "looking for a cheaper way to be hungry.",
+      "calculating how many families can be squeezed at once.",
+      "trying to turn cuts into talking points.",
+      "looking for compassion in the spreadsheet.",
+      "at the grocery store learning his vote had consequences.",
+      "looking for lower costs under the couch cushions.",
+      "trying to find a receipt for accountability.",
+      "waiting for his votes to explain themselves.",
+      "looking for a way to blame someone else.",
+      "checking whether tariffs lowered gas prices yet.",
+      "checking whether tariffs lowered grocery prices yet.",
+      "checking whether tariffs lowered anything yet.",
+      "discovering that families, not slogans, pay the bill.",
+      "trying to make tariffs pencil out.",
+      "stuck in a supply chain of excuses.",
+      "delayed by the cost of his own agenda.",
+      "lost between a campaign promise and a roll call vote.",
+      "somewhere between a vote and an explanation.",
+      "searching for a policy that actually lowers costs.",
+      "looking for the affordable part of the Republican tax law.",
+      "trying to explain why everything got more expensive.",
+      "checking whether constituents noticed.",
+      "waiting for voters to stop asking questions.",
+      "conducting a disappearing act with taxpayer-funded lighting.",
+      "taking a long walk away from his voting record.",
+      "studying advanced constituent avoidance.",
+      "looking for a discount on accountability.",
+      "hiding behind a talking point.",
+      "hiding behind a press release.",
+      "hiding behind someone else's blame.",
+      "auditioning for 'Where's Waldo?'",
+      "looking for the lower costs he promised.",
+      "getting lost in the math of his own votes.",
+      "trying to find a family that asked for higher costs.",
+      "checking the price tag on Washington's agenda.",
+      "waiting for trickle-down economics to arrive.",
+      "out searching for lower costs. Results pending.",
+      "missing in action, but not missing from the stock market.",
+      "somewhere between Washington and common sense."
+    ];
+
+    const excuseEl = document.getElementById("excuse");
+    const counterEl = document.getElementById("counter");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    let lastIndex = -1;
+    let count = 0;
+
+    function getRandomExcuse() {
+      let index;
+      do { index = Math.floor(Math.random() * excuses.length); }
+      while (index === lastIndex && excuses.length > 1);
+      lastIndex = index;
+      return excuses[index];
+    }
+
+    function generateExcuse() {
+      const excuse = getRandomExcuse();
+      count++;
+      excuseEl.textContent = excuse;
+      counterEl.textContent = `Searches conducted: ${count}`;
+    }
+
+    async function copyExcuse() {
+      const text = `Where is Congressman Tom Kean Jr.? Tom says he's ${excuseEl.textContent}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => copyBtn.textContent = "Copy this excuse", 1200);
+      } catch (err) { alert(text); }
+    }
+
+    function resetGame() {
+      lastIndex = -1;
+      count = 0;
+      excuseEl.textContent = "Click below to start the search.";
+      counterEl.textContent = "Searches conducted: 0";
+    }
+
+    generateBtn.addEventListener("click", generateExcuse);
+    copyBtn.addEventListener("click", copyExcuse);
+    resetBtn.addEventListener("click", resetGame);
+  </script>
+</body>
+</html>
